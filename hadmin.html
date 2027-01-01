@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <style>
+        body {
+            margin: 0;
+            background: #eee;
+        }
+
+        nav {
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 0;
+        }
+
+        nav h1 {
+            color: purple;
+            margin: 0;
+            margin-left: 19px;
+            font-size: 26px;
+        }
+
+        nav .btn {
+            display: flex;
+            align-items: center;
+            margin-right: 19px
+        }
+
+        nav .btn button {
+            background: #fff;
+            border: 1px solid gray;
+            border-radius: 6px;
+            padding: 4px 9px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        nav .btn button:active {
+            transform: scale(0.9);
+        }
+
+        nav .btn button:nth-child(1) {
+            margin-right: 9px;
+        }
+
+        table {
+            background: #fff;
+            margin: 9px auto;
+            width: 96%;
+        }
+
+        .header {
+            background: purple;
+        }
+
+        th {
+            color: #fff;
+            padding: 8px 0;
+            font-size: 18px;
+        }
+
+        td {
+            color: #333;
+            font-size: 17px;
+            text-align: center;
+            padding: 5px 0;
+        }
+
+        td button {
+            background: #fff;
+            border: 1px solid gray;
+            border-radius: 6px;
+            padding: 4px 9px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        td button:active {
+            transform: scale(0.9);
+        }
+
+        .pop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            backdrop-filter: blur(5px);
+            overflow-y: scroll;
+            display: none;
+        }
+
+        .pop .div {
+            background: #fff;
+            border: 1px solid rgba(128, 128, 128, 0.541);
+            border-radius: 16px;
+            margin: 9px auto;
+            width: 96%;
+            max-width: 989px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pop .div h1 {
+            margin: 14px;
+            margin-bottom: 5px;
+            color: purple;
+            font-size: 26px;
+        }
+
+        .pop .div .box {
+            background: #eee;
+            border: 1px solid gray;
+            margin: 5px 9px;
+            border-radius: 9px;
+            display: flex;
+            align-items: flex-end;
+            gap: 19px;
+            padding-bottom: 9px;
+        }
+
+        .pop .div .box .col {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .pop .div .box .col h2 {
+            margin: 0;
+            margin-top: 9px;
+            margin-left: 9px;
+            color: purple;
+            font-size: 23px;
+        }
+
+        .pop .div .box .col .text {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1px 0;
+        }
+
+        .pop .div .box .col .text p {
+            margin: 1px;
+            color: #333;
+            font-size: 16.9px;
+            margin-left: 9px;
+        }
+
+        .pop .div .box .col .text span {
+            margin: 1px;
+            color: #000;
+            font-size: 16.9px;
+            margin-right: 9px;
+            font-weight: bold;
+            margin-left: 15px;
+            text-align: right;
+            display: flex;
+            align-items: center;
+        }
+
+        .pop .div .mapview {
+            width: 91%;
+            height: 323px;
+            margin: 4px auto;
+        }
+
+        .pop .div .close {
+            background: #fff;
+            border: 1px solid gray;
+            border-radius: 6px;
+            padding: 9px;
+            cursor: pointer;
+            transition: 0.4s;
+            color: red;
+            margin: 8px;
+        }
+
+        .loadbar {
+            width: 98%;
+            margin: 5px auto;
+            height: 5px;
+            border-radius: 9px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loadbar::before {
+            content: '';
+            top: 0;
+            left: 0;
+            position: absolute;
+            background: purple;
+            width: 20%;
+            height: 100%;
+            border-radius: 9px;
+            transition: 0.4s;
+            animation: load 2s infinite;
+        }
+
+        @keyframes load {
+            0% {
+                left: -10%;
+            }
+
+            50% {
+                left: 90%;
+            }
+
+            100% {
+                left: -10%;
+            }
+        }
+        @media(max-width:500px){
+            th{
+                font-size: 15px;
+            }
+            td{
+                font-size: 14.5px;
+            }
+            td button{
+                font-size: 12px;
+                padding: 3px 5px;
+            }
+            th:nth-child(2){
+                display: none;
+            }
+            td:nth-child(2){
+                display: none;
+            }
+            .pop .div h1{font-size: 19px;}
+            .pop .div .box{flex-direction: column;}
+            .pop .div .box .col{width: 100%;}
+            .pop .div .box .col h2 {font-size: 19px;}
+            .pop .div .box .col .text p{font-size: 14px;}
+            .pop .div .box .col .text span{font-size: 14px;}
+            .pop .div .mapview {
+            width: 95%;
+            height: 261px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <h1>Admin</h1>
+        <div class="btn">
+            <button onclick="refreshdata()">Refresh</button>
+            <button>Copy link</button>
+        </div>
+    </nav>
+    <div class="loadbar">
+    </div>
+    <table border="1" cellspacing="0">
+        <tr class="header">
+            <th>Platform</th>
+            <th>Time Zone</th>
+            <th>RAM</th>
+            <th>Battery</th>
+            <th>Network</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+    </table>
+    <div class="pop">
+        
+    </div>
+    <script>
+        let alldata = [];
+        function closepopup() {
+            document.querySelector('.pop').style.display = 'none';
+        }
+        function displaylist(list) {
+            document.querySelector('.loadbar').style.display = 'flex';
+            document.querySelector('table').innerHTML = `<tr class="header">
+            <th>Platform</th>
+            <th>Time Zone</th>
+            <th>RAM</th>
+            <th>Battery</th>
+            <th>Network</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>`;
+            for (let i = 0; i < list.length; i++) {
+                document.querySelector('table').innerHTML += `<tr>
+            <td>${list[i].device.platform}</td>
+            <td>${list[i].device.timeZone}</td>
+            <td>${list[i].device.deviceMemory||'none'}</td>
+            <td>${list[i].battery.levelPercent+'%'}</td>
+            <td>${list[i].network.effectiveType.toUpperCase()}</td>
+            <td>${list[i].date}</td>
+            <td>
+                <button onclick="showpopup('${list[i].id}')">View details</button>
+            </td>
+        </tr>`;
+            }
+            document.querySelector('.loadbar').style.display = 'none';
+        }
+        function getoffline() {
+            document.querySelector('.loadbar').style.display = 'flex';
+            let gotdata = localStorage.getItem('husers');
+            let parseddata = JSON.parse(gotdata);
+            alldata = parseddata;
+            displaylist(parseddata)
+        }
+        function refreshdata() {
+            fetch('https://mmao.vercel.app/all/userdata').then(re => re.json()).then(al => {
+                if (al.status === 'success') {
+                    localStorage.setItem('husers', JSON.stringify(al.data));
+                    displaylist(al.data);
+                    alldata = al.data;
+                }
+            })
+        }
+        getoffline();
+        function showpopup(params) {
+            document.querySelector('.pop').style.display = 'flex';
+            let found = alldata.find((item)=> item.id === params);
+            console.log(found);
+            document.querySelector('.pop').innerHTML = `<div class="div">
+            <h1>Device informations</h1>
+            <div class="box">
+                <div class="col">
+                    <h2>Device</h2>
+                    <div class="text">
+                        <p>Platform</p>
+                        <span>${found.device.platform}</span>
+                    </div>
+                    <div class="text">
+                        <p>Language</p>
+                        <span>${found.device.language}</span>
+                    </div>
+                    <div class="text">
+                        <p>Time Zone</p>
+                        <span>${found.device.timeZone}</span>
+                    </div>
+                    <div class="text">
+                        <p>Online</p>
+                        <span>${found.device.online?'Yes':'No'}</span>
+                    </div>
+                    <div class="text">
+                        <p>Mobile phone?</p>
+                        <span>${found.device.isMobile?'Yes':'No'}</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text">
+                        <p>Screen width</p>
+                        <span>${found.device.screen.width}</span>
+                    </div>
+                    <div class="text">
+                        <p>Screen height</p>
+                        <span>${found.device.screen.height}</span>
+                    </div>
+                    <div class="text">
+                        <p>CPU Core</p>
+                        <span>${found.device.cpuCores}</span>
+                    </div>
+                    <div class="text">
+                        <p>RAM</p>
+                        <span>${found.device.deviceMemory||'none'}</span>
+                    </div>
+                    <div class="text">
+                        <p>User Agent</p>
+                        <span>${found.device.userAgent}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="col">
+                    <h2>Battery</h2>
+                    <div class="text">
+                        <p>Level</p>
+                        <span>${found.battery.levelPercent+'%'}</span>
+                    </div>
+                    <div class="text">
+                        <p>Is charging</p>
+                        <span>${found.battery.charging}</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text">
+                        <p>Charging time</p>
+                        <span>${found.battery.chargingTimeSec+'s'}</span>
+                    </div>
+                    <div class="text">
+                        <p>discharging time</p>
+                        <span>${found.battery.dischargingTimeSec+'s'}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="col">
+                    <h2>Network</h2>
+                    <div class="text">
+                        <p>Effective type</p>
+                        <span>${found.network.effectiveType.toUpperCase()}</span>
+                    </div>
+                    <div class="text">
+                        <p>Downlink Mbps</p>
+                        <span>${found.network.downlinkMbps}</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text">
+                        <p>RTT Ms</p>
+                        <span>${found.network.rttMs}</span>
+                    </div>
+                    <div class="text">
+                        <p>Save data</p>
+                        <span>${found.network.saveData?'Yes':'No'}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="col">
+                    <h2>Connection</h2>
+                    <div class="text">
+                        <p>Domain</p>
+                        <span>${found.ip.connection.domain}</span>
+                    </div>
+                    <div class="text">
+                        <p>ISP</p>
+                        <span>${found.ip.connection.isp}</span>
+                    </div>
+                    <div class="text">
+                        <p>Orgnization</p>
+                        <span>${found.ip.connection.org}</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text">
+                        <p>Type</p>
+                        <span>${found.ip.connection.type}</span>
+                    </div>
+                    <div class="text">
+                        <p>ASN</p>
+                        <span>${found.ip.connection.asn}</span>
+                    </div>
+                    <div class="text">
+                        <p>RIR</p>
+                        <span>${found.ip.connection.rir}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="col">
+                    <h2>IP information</h2>
+                    <div class="text">
+                        <p>IP Address</p>
+                        <span>${found.ip.ip}</span>
+                    </div>
+                    <div class="text">
+                        <p>Type</p>
+                        <span>${found.ip.type}</span>
+                    </div>
+                    <div class="text">
+                        <p>Borders</p>
+                        <span>${found.ip.borders}</span>
+                    </div>
+                    <div class="text">
+                        <p>Region</p>
+                        <span>${found.ip.region}</span>
+                    </div>
+                    <div class="text">
+                        <p>Region code</p>
+                        <span>${found.ip.region_code}</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text">
+                        <p>Calling code</p>
+                        <span>${found.ip.calling_code}</span>
+                    </div>
+                    <div class="text">
+                        <p>Capital</p>
+                        <span>${found.ip.capital}</span>
+                    </div>
+                    <div class="text">
+                        <p>City</p>
+                        <span>${found.ip.city}</span>
+                    </div>
+                    <div class="text">
+                        <p>Country</p>
+                        <span><img src="${found.ip.flag.img}" width="23" height="23">${found.ip.country}(${found.ip.country_code})</span>
+                    </div>
+                    <div class="text">
+                        <p>Continent</p>
+                        <span>${found.ip.continent}(${found.ip.continent_code})</span>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="col">
+                    <h2>Location</h2>
+                    <div class="text">
+                        <p>Latitude</p>
+                        <span>${found.location.coords.lat}</span>
+                    </div>
+                    <div class="text">
+                        <p>Longitude</p>
+                        <span>${found.location.coords.lng}</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text">
+                        <p>Accuracy meters</p>
+                        <span>${found.location.coords.accuracyMeters+'m'}</span>
+                    </div>
+                </div>
+            </div>
+            <iframe class="mapview"
+                src="https://maps.google.com/maps?q=${found.location.coords.lat},${found.location.coords.lng}&z=15&output=embed"
+                style="border:0;" allowfullscreen="true" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <button class="close" onclick="closepopup()">Close</button>
+        </div>`;
+        }
+    </script>
+</body>
+
+</html>
